@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Shop Manager</h1>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <button class="tab-btn active" data-tab="home">Home</button>
+    <button class="tab-btn" data-tab="products">Products</button>
+    <button class="tab-btn" data-tab="sales">Sales</button>
+    <button class="tab-btn" data-tab="reports">Reports</button>
+    <button class="tab-btn" data-tab="expenses">Expenses</button>
+    <button class="tab-btn" data-tab="credit">Credit</button>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- HOME -->
+    <section id="home" class="tab-content active">
+      <h2>Dashboard</h2>
+      <div class="cards">
+        <div class="card">Today’s Sales<br><strong>₦0</strong></div>
+        <div class="card">Total Products<br><strong>0</strong></div>
+        <div class="card">Low Stock<br><strong>0</strong></div>
+        <div class="card">Net Profit<br><strong>₦0</strong></div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+<section id="products" class="tab-content">
+  <h2>Products / Stock</h2>
+
+  <form id="productForm">
+    <input type="text" id="productName" placeholder="Product name" required />
+
+    <input type="text" id="productCategory" placeholder="Category (e.g Charger)" />
+
+    <input type="number" id="costPrice" placeholder="Cost price" required />
+
+    <input type="number" id="sellPrice" placeholder="Selling price" required />
+
+    <input type="number" id="quantity" placeholder="Quantity in stock" required />
+
+    <input type="number" id="lowStock" placeholder="Low stock alert level" value="5" />
+
+    <button type="submit">Add Product</button>
+  </form>
+
+  <h3>Product List</h3>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Cost</th>
+          <th>Selling</th>
+          <th>Qty</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="productTable"></tbody>
+    </table>
+  </div>
+</section>
+
+
+    <!-- SALES -->
+<section id="sales" class="tab-content">
+  <h2>Make a Sale</h2>
+
+  <form id="salesForm">
+    <label>Product</label>
+    <select id="saleProduct" required></select>
+
+    <label>Available Stock</label>
+    <input type="number" id="availableStock" disabled />
+
+    <label>Cost Price</label>
+    <input type="number" id="saleCost" disabled />
+
+    <label>Selling Price (Editable)</label>
+    <input type="number" id="salePrice" required />
+
+    <label>Quantity</label>
+    <input type="number" id="saleQty" required />
+
+    <label>Payment Type</label>
+    <select id="paymentType">
+      <option value="cash">Cash</option>
+      <option value="transfer">Transfer</option>
+      <option value="credit">Credit</option>
+    </select>
+
+    <input type="text" id="customerName" placeholder="Customer name (credit only)" />
+
+    <textarea id="saleNote" placeholder="Notes (optional)"></textarea>
+
+    <button type="submit">Complete Sale</button>
+  </form>
+
+  <h3>Sales Records</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+          <th>Payment</th>
+          <th>Customer</th>
+        </tr>
+      </thead>
+      <tbody id="salesTable"></tbody>
+    </table>
+  </div>
+</section>
+
+
+    <!-- REPORTS -->
+<section id="reports" class="tab-content">
+  <h2>Business Reports</h2>
+
+  <div class="report-cards">
+    <div class="card">
+      <h4>Total Sales</h4>
+      <p id="totalSales">₦0</p>
+    </div>
+
+    <div class="card">
+      <h4>Total Profit</h4>
+      <p id="totalProfit">₦0</p>
+    </div>
+
+    <div class="card">
+      <h4>Transactions</h4>
+      <p id="totalTransactions">0</p>
+    </div>
+  </div>
+
+  <h3>Sales Trend</h3>
+  <canvas id="salesChart"></canvas>
+
+  <h3>Top Products</h3>
+  <canvas id="productChart"></canvas>
+  <div class="card">
+  <h4>Total Expenses</h4>
+  <p id="totalExpenses">₦0</p>
+</div>
+</section>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <!-- EXPENSES -->
+<section id="expenses" class="tab-content">
+  <h2>Expenses</h2>
+
+  <form id="expenseForm">
+    <input type="date" id="expenseDate" required />
+
+    <input type="text" id="expenseCategory" placeholder="Category (e.g Rent, Fuel)" required />
+
+    <input type="number" id="expenseAmount" placeholder="Amount" required />
+
+    <textarea id="expenseNote" placeholder="Notes (optional)"></textarea>
+
+    <button type="submit">Add Expense</button>
+  </form>
+
+  <h3>Expense Records</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="expenseTable"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CREDIT -->
+<section id="credit" class="tab-content">
+  <h2>Credit Customers</h2>
+
+  <div class="report-cards">
+    <div class="card">
+      <h4>Total Credit Owed</h4>
+      <p id="totalCredit">₦0</p>
+    </div>
+  </div>
+
+  <h3>Customers on Credit</h3>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Total Owed</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="creditTable"></tbody>
+    </table>
+  </div>
+
+  <h3>Record Payment</h3>
+  <form id="paymentForm">
+    <input type="text" id="payCustomer" placeholder="Customer name" required />
+    <input type="number" id="payAmount" placeholder="Amount paid" required />
+    <button type="submit">Record Payment</button>
+  </form>
+</section>
+
+
+
+    <!-- EXPENSES -->
+    <section id="expenses" class="tab-content">
+      <h2>Expenses</h2>
+      <p>Expense tracking will be here.</p>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
